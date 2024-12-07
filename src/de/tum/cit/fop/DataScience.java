@@ -13,7 +13,11 @@ public final class DataScience {
 
     //TODO 1: Implement outputFlightInformation
     public static String outputFlightInformation(Stream<Flight> flightStream, String flightNumber) {
-        return flightStream.filter(flight -> flight.getFlightNumber().equals(flightNumber)).map(Flight::toString).findFirst().orElse("The flight with FlightNumber " + flightNumber + " does not exist."); // Return message if no flight is found
+        return flightStream
+                .filter(flight -> flight.getFlightNumber().equalsIgnoreCase(flightNumber)) // Match flight number (case-insensitive)
+                .findFirst() // Find the first flight matching the criteria
+                .map(Flight::toString) // Convert the matching Flight object to its string representation
+                .orElse("The flight with FlightNumber " + flightNumber + " does not exist."); // Return fallback message if no flight is found
     }
 
     //TODO 2: Implement getFuelDemandOfAirline
