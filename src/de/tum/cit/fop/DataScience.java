@@ -14,18 +14,7 @@ public final class DataScience {
     //TODO 1: Implement outputFlightInformation
     public static String outputFlightInformation(Stream<Flight> flightStream, String flightNumber) {
         System.out.println("Looking for flightNumber: " + flightNumber); // Debugging
-        return flightStream
-                .peek(flight -> System.out.println("Checking flight: " + flight.getFlightNumber())) // Debugging
-                .filter(flight -> flight.getFlightNumber().equalsIgnoreCase(flightNumber))
-                .findFirst()
-                .map(flight -> {
-                    System.out.println("Match found: " + flight);
-                    return flight.toString();
-                })
-                .orElseGet(() -> {
-                    System.out.println("No match found for flightNumber: " + flightNumber);
-                    return "The flight with FlightNumber " + flightNumber + " does not exist.";
-                });
+        return flightStream.filter(flight -> flight.getFlightNumber().equalsIgnoreCase(flightNumber)).findFirst().map(Flight::toString).orElse("The Flight with " + flightNumber + " does not exist");
     }
 
     //TODO 2: Implement getFuelDemandOfAirline
