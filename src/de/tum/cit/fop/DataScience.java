@@ -36,15 +36,13 @@ public final class DataScience {
 
     //TODO 4: Implement getFlightCountPerAirline
     public static Map<Airline, Long> getFlightCountPerAirline(List<Flight> flightList) {
-
         return flightList.stream()
                 .collect(Collectors.groupingBy(flight -> flight.getAircraftData().getAirline(), Collectors.counting()));
     }
 
     //TODO 5: Implement getCountOfSchengenFlights
     public static long getCountOfSchengenFlights(Stream<Flight> flightStream) {
-
-        return -1;
+        return flightStream.filter(Flight::isSchengen).count();
     }
 
     //TODO 6: Implement getAverageNumberOfPassengersPerNonSchengenFlight
