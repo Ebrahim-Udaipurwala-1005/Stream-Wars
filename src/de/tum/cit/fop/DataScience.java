@@ -4,6 +4,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 public final class DataScience {
@@ -36,7 +37,8 @@ public final class DataScience {
     //TODO 4: Implement getFlightCountPerAirline
     public static Map<Airline, Long> getFlightCountPerAirline(List<Flight> flightList) {
 
-        return null;
+        return flightList.stream()
+                .collect(Collectors.groupingBy(flight -> flight.getAircraftData().getAirline(), Collectors.counting()));
     }
 
     //TODO 5: Implement getCountOfSchengenFlights
