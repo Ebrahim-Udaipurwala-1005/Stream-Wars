@@ -76,7 +76,8 @@ public final class DataScience {
     // TODO 9: Implement getFlightCountPerAircraftType
     public static Map<AircraftType, Long> getFlightCountPerAircraftType(List<Flight> flightList) {
 
-        return null;
+        return flightList.stream()
+                .collect(Collectors.groupingBy(flight -> flight.getAircraftData().getAircraft(), Collectors.counting()));
     }
 
     //TODO 10: Implement getDestinationsWithinGateRange
