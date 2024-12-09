@@ -19,8 +19,10 @@ public final class DataScience {
 
     //TODO 2: Implement getFuelDemandOfAirline
     public static int getFuelDemandOfAirline(Stream<Flight> flightStream, Airline airline) {
-
-        return -1;
+        return flightStream
+                .filter(flight -> flight.getAircraftData().getAirline().equals(airline))
+                .mapToInt(flight -> flight.getAircraftData().getFuel())
+                .sum();
     }
 
     //TODO 3: Implement getAverageDurationOfAllFlights
