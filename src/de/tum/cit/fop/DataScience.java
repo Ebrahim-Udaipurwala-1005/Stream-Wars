@@ -56,13 +56,11 @@ public final class DataScience {
 
     //TODO 7: Implement getAllDestinationsNotInSchengenAreaAsList
     public static List<String> getAllDestinationsNotInSchengenAreaAsList(Stream<Flight> flightStream) {
-
         return flightStream
-                .filter(flight -> flight.getDepartureGate().startsWith("M") && !flight.isSchengen())
-                .map(Flight::getDestination)
-                .collect(Collectors.toSet())
-                .stream()
+                .filter(flight -> !flight.isSchengen())
+                .map(flight -> flight.getDestination())
                 .sorted()
+                .distinct()
                 .collect(Collectors.toList());
     }
 
