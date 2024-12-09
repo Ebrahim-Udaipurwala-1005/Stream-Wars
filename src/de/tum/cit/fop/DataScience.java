@@ -66,8 +66,11 @@ public final class DataScience {
 
     //TODO 8: Implement getCalculatedArrivalTime
     public static Map<String, LocalDateTime> getCalculatedArrivalTime(Stream<Flight> flightStream) {
-
-        return null;
+        return flightStream
+                .collect(Collectors.toMap (
+                        Flight::getFlightNumber,
+                        flight -> flight.getDate().plusMinutes(flight.getDuration())
+                        ));
     }
 
     // TODO 9: Implement getFlightCountPerAircraftType
