@@ -27,8 +27,10 @@ public final class DataScience {
 
     //TODO 3: Implement getAverageDurationOfAllFlights
     public static double getAverageDurationOfAllFlights(Stream<Flight> flightStream) {
-
-        return -1;
+        return flightStream
+                .mapToInt(Flight::getDuration)
+                .average()
+                .orElse(0.0);
     }
 
     //TODO 4: Implement getFlightCountPerAirline
