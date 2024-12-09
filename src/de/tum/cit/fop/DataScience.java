@@ -82,8 +82,19 @@ public final class DataScience {
 
     //TODO 10: Implement getDestinationsWithinGateRange
     public static List<String> getDestinationsWithinGateRange(Stream<Flight> flightStream, String gateFrom, String gateTo) {
+        int gateFromNumber = Integer.parseInt(gateFrom.substring(1));
+        int gateToNumber = Integer.parseInt(gateTo.substring(1));
 
-        return null;
+        return flightStream
+                .filter(flight -> {
+                    String gate = flight.getDepartureGate();
+                    int gateNumber = Integer.parseInt(gate.substring(1));
+                    return gateNumber >= gateFromNumber && gateNumber <= gateToNumber;
+                })
+                .map(Flight::getDestination)
+                .distinct()
+                .sorted()
+                .collect(Collectors.toList());
     }
 
     //TODO 11: Implement getAvgNumberOfPassengersPerDestination
