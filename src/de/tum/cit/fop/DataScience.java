@@ -47,8 +47,11 @@ public final class DataScience {
 
     //TODO 6: Implement getAverageNumberOfPassengersPerNonSchengenFlight
     public static double getAverageNumberOfPassengersPerNonSchengenFlight(Stream<Flight> flightStream) {
-
-        return -1;
+        return flightStream.
+                filter(flight -> !flight.isSchengen())
+                .mapToInt(flight -> flight.getAircraftData().getNumberOfPassenger())
+                .average()
+                .orElse(0.0);
     }
 
     //TODO 7: Implement getAllDestinationsNotInSchengenAreaAsList
