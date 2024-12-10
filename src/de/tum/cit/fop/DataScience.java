@@ -102,7 +102,16 @@ public final class DataScience {
 
     //TODO 11: Implement getAvgNumberOfPassengersPerDestination
     public static Map<String, Integer> getAvgNumberOfPassengersPerDestination(List<Flight> flightList) {
-        return null;
+        return flightList.stream()
+                .collect(Collectors.groupingBy(
+                        Flight::getDestination,
+                        Collectors.averagingInt(flight -> flight.getAircraftData().getNumberOfPassenger())
+                ))
+                .entrySet().stream()
+                .collect(Collectors.toMap(
+                        Map.Entry::getKey,
+                        entry -> (int)Math.floor(entry.getValue())
+                ));
     }
 
     //TODO 12: Implement getAllFlightsFromGate
