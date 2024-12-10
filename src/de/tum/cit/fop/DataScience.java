@@ -15,7 +15,7 @@ public final class DataScience {
     //TODO 1: Implement outputFlightInformation
     public static String outputFlightInformation(Stream<Flight> flightStream, String flightNumber) {
         System.out.println("Looking for flightNumber: " + flightNumber); // Debugging
-        return flightStream.filter(flight -> flight.getFlightNumber().equalsIgnoreCase(flightNumber)).findFirst().map(Flight::toString).orElse("The Flight with " + flightNumber + " does not exist");
+        return flightStream.filter(flight -> flight.getFlightNumber().equals(flightNumber)).findFirst().map(Flight::toString).orElse("The Flight with FlightNumber " + flightNumber + " does not exist");
     }
 
     //TODO 2: Implement getFuelDemandOfAirline
@@ -99,7 +99,6 @@ public final class DataScience {
 
     //TODO 11: Implement getAvgNumberOfPassengersPerDestination
     public static Map<String, Integer> getAvgNumberOfPassengersPerDestination(List<Flight> flightList) {
-
         return null;
     }
 
