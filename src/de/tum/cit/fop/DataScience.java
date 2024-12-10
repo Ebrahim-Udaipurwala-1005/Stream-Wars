@@ -14,7 +14,7 @@ public final class DataScience {
 
     //TODO 1: Implement outputFlightInformation
     public static String outputFlightInformation(Stream<Flight> flightStream, String flightNumber) {
-        return flightStream.filter(flight -> flight.getFlightNumber().equals(flightNumber)).findFirst().map(Flight::toString).orElse("The Flight with FlightNumber " + flightNumber + " does not exist");
+        return flightStream.filter(flight -> flight.getFlightNumber().equals(flightNumber)).findFirst().map(Flight::toString).orElse("The flight with FlightNumber " + flightNumber + " does not exist");
     }
 
     //TODO 2: Implement getFuelDemandOfAirline
