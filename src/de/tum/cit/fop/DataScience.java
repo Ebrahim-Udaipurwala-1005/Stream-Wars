@@ -81,12 +81,16 @@ public final class DataScience {
 
     //TODO 10: Implement getDestinationsWithinGateRange
     public static List<String> getDestinationsWithinGateRange(Stream<Flight> flightStream, String gateFrom, String gateTo) {
+        String gatePrefix = gateFrom.substring(0, 1);
         int gateFromNumber = Integer.parseInt(gateFrom.substring(1));
         int gateToNumber = Integer.parseInt(gateTo.substring(1));
 
         return flightStream
                 .filter(flight -> {
                     String gate = flight.getDepartureGate();
+                    if (!gate.startsWith(gatePrefix)) {
+                        return false;
+                    }
                     int gateNumber = Integer.parseInt(gate.substring(1));
                     return gateNumber >= gateFromNumber && gateNumber <= gateToNumber;
                 })
