@@ -116,8 +116,11 @@ public final class DataScience {
 
     //TODO 12: Implement getAllFlightsFromGate
     public static Map<String, Set<Flight>> getAllFlightsFromGate(List<Flight> flightList) {
-
-        return null;
+        return flightList.stream()
+                .collect(Collectors.groupingBy(
+                Flight::getDepartureGate,
+                        Collectors.toSet()
+                        ));
     }
 
 }
